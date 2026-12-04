@@ -1,8 +1,3 @@
-"""Multi-scale Temporal Alignment and Fusion (Sec. 4.1).
-
-Encoder/DCN conventions derive from Burstormer; NAFBlock and DTAM derive
-from OMDNet revision 4d0656b36b488c6acffe7fd0057bffa811d9d199.
-"""
 import torch
 from torch import nn
 import torch.nn.functional as F
