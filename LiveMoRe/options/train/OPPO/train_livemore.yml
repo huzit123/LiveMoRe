@@ -1,0 +1,121 @@
+datasets:
+  train:
+    batch_size_per_gpu: 1
+    dataroot: datasets/Live2K/oppo/train_pairs
+    dataset_enlarge_ratio: 1
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+    name: OPPO_train
+    num_worker_per_gpu: 4
+    pin_memory: true
+    prefetch_mode: cuda
+    type: LivePhotoDataset
+    use_flip: true
+    use_rot: true
+    use_shuffle: true
+  val:
+    dataroot: datasets/Live2K/oppo/test_pairs
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+    name: OPPO_val
+    type: LivePhotoDataset
+    val_long_edge: 3072
+dist_params:
+  backend: nccl
+  port: 29652
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 2000
+  use_tb_logger: true
+  wandb:
+    project: null
+    resume_id: null
+manual_seed: 0
+model_type: TrainModel
+name: LiveMoRe_OPPO_100k
+network_g:
+  type: LiveMoRe
+  branch_channels: 64
+  condition_channels: 16
+  depths:
+  - 4
+  - 4
+  hvi_k: 0.2
+  ngf: 128
+  num_heads:
+  - 4
+  - 4
+  use_checkpoint: true
+  window_size: 8
+  rta_chunk_size: 64
+num_gpu: 1
+path:
+  root: checkpoint
+  pretrain_network_g: null
+  resume_state: null
+  strict_load_g: true
+train:
+  amp: true
+  amp_dtype: bfloat16
+  grad_clip_norm: 1.0
+  numeric_debug_interval: 100
+  optim_g:
+    betas:
+    - 0.9
+    - 0.99
+    lr: 0.0003
+    type: Adam
+    weight_decay: 0
+  perceptual_opt:
+    criterion: l1
+    layer_weights:
+      conv1_1: 0.1
+      conv2_1: 0.1
+      conv3_1: 1.0
+      conv4_1: 1.0
+      conv5_1: 1.0
+    perceptual_weight: 0.005
+    range_norm: false
+    style_weight: 1e-3
+    type: PerceptualLoss
+    use_input_norm: true
+    vgg_type: vgg19
+  pixel_color_opt:
+    loss_weight: 10
+    reduction: mean
+    type: MSELoss
+  pixel_opt:
+    loss_weight: 1
+    reduction: mean
+    type: L1Loss
+  scheduler:
+    eta_min: 4.0e-06
+    periods:
+    - 100000
+    restart_weights:
+    - 1
+    type: CosineAnnealingRestartLR
+  ssim_opt:
+    loss_weight: 0.5
+    type: SSIMLoss
+  total_iter: 100000
+  warmup_iter: -1
+  temporal_aux_weights:
+    offset_reg: 0.0001
+    photo: 0.01
+    smooth: 0.001
+val:
+  metrics:
+    lpips:
+      type: lpips
+    psnr:
+      type: psnr
+    ssim:
+      type: ssim
+  save_img: false
+  val_freq: 2000
+  visuals:
+  - gt
+  - output
