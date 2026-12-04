@@ -1,0 +1,48 @@
+name: LiveMoRe_LiveSpectrum
+model_type: TestModel
+num_gpu: 1
+manual_seed: 0
+datasets:
+  test:
+    name: LiveSpectrum_test
+    type: LivePhotoDataset
+    dataroot: datasets/LiveSpectrum-1.6K/test_pairs
+    io_backend:
+      type: disk
+network_g:
+  type: LiveMoRe
+  ngf: 128
+  depths:
+  - 4
+  - 4
+  num_heads:
+  - 4
+  - 4
+  window_size: 8
+  use_checkpoint: true
+  branch_channels: 64
+  hvi_k: 0.2
+  condition_channels: 16
+  rta_chunk_size: 64
+path:
+  root: results
+  pretrain_network_g: pretrained/livemore_livespectrum.pth
+  strict_load_g: true
+val:
+  save_img: true
+  suffix: null
+  visuals:
+  - output
+  - gt
+  metrics:
+    psnr:
+      type: psnr
+      test_y_channel: true
+      color_space: ycbcr
+    ssim:
+      type: ssim
+      test_y_channel: true
+      color_space: ycbcr
+    lpips:
+      type: lpips
+      net: alex
