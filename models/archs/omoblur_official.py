@@ -1,5 +1,3 @@
-# Adapted from yudingchuan/OMDNet, revision 4d0656b36b488c6acffe7fd0057bffa811d9d199.
-# layers.py normalization/NAF and deblur_model.py RMSNorm/DTAM retained verbatim.
 import torch
 import torch.nn as nn
 import math
