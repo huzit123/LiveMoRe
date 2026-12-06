@@ -1,9 +1,3 @@
-"""Transformer encoder blocks adapted from Burstormer for MTAF.
-
-Adapted from Burstormer/Burst Super-resolution/Network.py (arXiv:2304.01194).
-BFA/RBFE math, initialization, grouped dilation-2 DCN and offset-feature
-propagation follow the local source. See BURSTORMER_LICENSE.txt.
-"""
 import numbers
 
 import torch
