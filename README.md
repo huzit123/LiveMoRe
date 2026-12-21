@@ -8,6 +8,7 @@ Live Photos capture a high-quality cover photo together with a short video clip.
   <a href="imgs/task_dataset_overview.png"><img src="imgs/task_dataset_overview.png" alt="Live Photo enhancement challenges and LiveSpectrum-1.6K examples across daytime, nighttime, static scenes, object motion, and camera motion" width="100%"></a>
 </p>
 <p align="center"><em>Figure 1. Live Photo enhancement challenges and dataset diversity. (a) Inter-frame motion and photometric differences between the reference and reselected frame. (b) LiveSpectrum-1.6K covers diverse lighting conditions, scene content, and motion patterns.</em></p>
+
 ## Highlights
 
 - We propose **LiveMoRe**, a Motion-aware Reference Refinement Network for **Live Photo enhancement**.
@@ -23,6 +24,7 @@ Live Photos capture a high-quality cover photo together with a short video clip.
   <a href="imgs/framework.png"><img src="imgs/framework.png" alt="LiveMoRe framework: multi-scale temporal alignment and fusion, reference texture aggregation, and HVI dual-branch photometric modulation" width="100%"></a>
 </p>
 <p align="center"><em>Figure 2. LiveMoRe progressively resolves temporal misalignment, refines reference correspondences through learned sampling offsets, and decouples intensity and color modulation for Live Photo enhancement.</em></p>
+
 ## Dataset
 
 **LiveSpectrum-1.6K** contains 535 groups of three Live Photos. Cross-recording reference assignment pairs each input video with a reference cover from another recording of the same scene. The dataset is split by group into **1,284 training samples** and **321 test samples**.
@@ -75,6 +77,7 @@ Comparison with SwinIR, BurstM, MRefSR, and LPENet on three scenes from LiveSpec
   <a href="imgs/qualitative_livespectrum.png"><img src="imgs/qualitative_livespectrum.png" alt="LiveSpectrum-1.6K visual comparison: reference, input, SwinIR, BurstM, MRefSR, LPENet, LiveMoRe, and ground truth for a figurine, a flag, and a building" width="100%"></a>
 </p>
 <p align="center"><em>Figure 3. Visual comparison on LiveSpectrum-1.6K. LiveMoRe improves texture recovery and appearance consistency across the three examples.</em></p>
+
 ### Live2K
 
 Comparison with LPENet on flower and building scenes from Live2K. Enlarged crops show differences in flower color, leaf veins, and brick textures. Columns in each group show GT, LPENet, and LiveMoRe (Ours).
@@ -83,6 +86,7 @@ Comparison with LPENet on flower and building scenes from Live2K. Enlarged crops
   <a href="imgs/qualitative_live2k.png"><img src="imgs/qualitative_live2k.png" alt="Live2K visual comparison of ground truth, LPENet, and LiveMoRe, with enlarged flower, leaf, and brick texture details" width="100%"></a>
 </p>
 <p align="center"><em>Figure 4. Visual comparison with LPENet on Live2K, including full images and enlarged detail crops.</em></p>
+
 ## Repository Structure
 
 ```text
